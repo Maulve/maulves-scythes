@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:sugar_cane",
+    "#minecraft:crops",
+    "#minecraft:flowers",
+    "#minecraft:replaceable_by_trees",
+    "#minecraft:sword_efficient"
+  ]
+}

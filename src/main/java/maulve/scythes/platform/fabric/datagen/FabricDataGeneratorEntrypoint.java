@@ -18,6 +18,7 @@ public class FabricDataGeneratorEntrypoint implements DataGeneratorEntrypoint {
 		pack.addProvider(ModModelProvider::new);
 		pack.addProvider(ModAdvancementProvider::new);
 		pack.addProvider(ModItemTagProvider::new);
+		pack.addProvider(ModBlockTagProvider::new);
 		//? >= 1.21.1
 		pack.addProvider(ModRegistryDataProvider::new);
 	}

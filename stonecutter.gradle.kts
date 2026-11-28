@@ -22,7 +22,7 @@ stonecutter parameters {
 		string(current.parsed < "1.21.11") {
 			replace("Identifier", "ResourceLocation")
 			replace("net.minecraft.advancements.criterion.", "net.minecraft.advancements.critereon.")
-			replace("VegetationBlock", "BushBlock")
+			replace("BushBlock", "VegetationBlock")
 			replace("valueLookupBuilder(", "getOrCreateTagBuilder(")
 			replace("ItemTags.MELEE_WEAPON_ENCHANTABLE", "ItemTags.SWORD_ENCHANTABLE")
 			replace(".identifier()", ".location()")

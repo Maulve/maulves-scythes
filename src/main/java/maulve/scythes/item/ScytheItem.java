@@ -1,5 +1,6 @@
 package maulve.scythes.item;
 
+import maulve.scythes.block.ModBlockTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -7,10 +8,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.LeavesBlock;
-import net.minecraft.world.level.block.VegetationBlock;
-import net.minecraft.world.level.block.WebBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.NonNull;
 
@@ -42,16 +39,16 @@ public class ScytheItem extends
 
 	@Override
 	//? if >= 1.21.11 {
-	public boolean canDestroyBlock(@NonNull ItemStack stack, BlockState state, @NonNull Level level, @NonNull BlockPos pos, @NonNull LivingEntity entity) {
+	public boolean canDestroyBlock(@NonNull ItemStack stack, @NonNull BlockState state, @NonNull Level level, @NonNull BlockPos pos, @NonNull LivingEntity entity) {
 	//? } else {
 	/*public boolean canAttackBlock(BlockState state, Level level, BlockPos pos, Player player) {
 		*///? }
-		return allowedToMine(state.getBlock());
+		return allowedToMine(state);
 	}
 
 	@Override
-	public float getDestroySpeed(@NonNull ItemStack stack, BlockState state) {
-		if (allowedToMine(state.getBlock())) {
+	public float getDestroySpeed(@NonNull ItemStack stack, @NonNull BlockState state) {
+		if (allowedToMine(state)) {
 			return super.getDestroySpeed(stack, state);
 		} else {
 			return 0.0F;
@@ -59,18 +56,15 @@ public class ScytheItem extends
 	}
 
 	@Override
-	public boolean mineBlock(@NonNull ItemStack stack, @NonNull Level level, BlockState state, @NonNull BlockPos pos, @NonNull LivingEntity miningEntity) {
-		if (allowedToSweepMine(state.getBlock())) {
-			Player player = null;
+	public boolean mineBlock(@NonNull ItemStack stack, @NonNull Level level, @NonNull BlockState state, @NonNull BlockPos pos, @NonNull LivingEntity miningEntity) {
+		Player player = null;
 
-			if (miningEntity instanceof Player) {
-				player = (Player) miningEntity;
-			}
-
-			assert player != null;
-
-			mine2x3(level, pos, player);
+		if (miningEntity instanceof Player) {
+			player = (Player) miningEntity;
 		}
+
+		assert player != null;
+		mine2x3(level, pos, player);
 
 		if (state.getDestroySpeed(level, pos) != 0.0F) {
 			//? >= 1.21.1
@@ -84,38 +78,34 @@ public class ScytheItem extends
 	private void mine2x3(Level level, BlockPos originPos, Player miner) {
 		BlockPos[] gridPositions;
 
-		if (miner.getMotionDirection() == Direction.SOUTH) {
+		if (miner.getDirection() == Direction.SOUTH) {
 			gridPositions = new BlockPos[]{
 					new BlockPos(originPos.getX() + 1, originPos.getY(), originPos.getZ()),
 					new BlockPos(originPos.getX() - 1, originPos.getY(), originPos.getZ()),
-					new BlockPos(originPos.getX(), originPos.getY(), originPos.getZ()),
 					new BlockPos(originPos.getX() + 1, originPos.getY(), originPos.getZ() + 1),
 					new BlockPos(originPos.getX() - 1, originPos.getY(), originPos.getZ() + 1),
 					new BlockPos(originPos.getX(), originPos.getY(), originPos.getZ() + 1),
 			};
-		} else if (miner.getMotionDirection() == Direction.NORTH) {
+		} else if (miner.getDirection() == Direction.NORTH) {
 			gridPositions = new BlockPos[]{
 					new BlockPos(originPos.getX() + 1, originPos.getY(), originPos.getZ()),
 					new BlockPos(originPos.getX() - 1, originPos.getY(), originPos.getZ()),
-					new BlockPos(originPos.getX(), originPos.getY(), originPos.getZ()),
 					new BlockPos(originPos.getX() + 1, originPos.getY(), originPos.getZ() - 1),
 					new BlockPos(originPos.getX() - 1, originPos.getY(), originPos.getZ() - 1),
 					new BlockPos(originPos.getX(), originPos.getY(), originPos.getZ() - 1),
 			};
-		} else if (miner.getMotionDirection() == Direction.EAST) {
+		} else if (miner.getDirection() == Direction.EAST) {
 			gridPositions = new BlockPos[]{
 					new BlockPos(originPos.getX(), originPos.getY(), originPos.getZ() + 1),
 					new BlockPos(originPos.getX(), originPos.getY(), originPos.getZ() - 1),
-					new BlockPos(originPos.getX(), originPos.getY(), originPos.getZ()),
 					new BlockPos(originPos.getX() + 1, originPos.getY(), originPos.getZ() + 1),
 					new BlockPos(originPos.getX() + 1, originPos.getY(), originPos.getZ() - 1),
 					new BlockPos(originPos.getX() + 1, originPos.getY(), originPos.getZ()),
 			};
-		} else if (miner.getMotionDirection() == Direction.WEST) {
+		} else if (miner.getDirection() == Direction.WEST) {
 			gridPositions = new BlockPos[]{
 					new BlockPos(originPos.getX(), originPos.getY(), originPos.getZ() + 1),
 					new BlockPos(originPos.getX(), originPos.getY(), originPos.getZ() - 1),
-					new BlockPos(originPos.getX(), originPos.getY(), originPos.getZ()),
 					new BlockPos(originPos.getX() - 1, originPos.getY(), originPos.getZ() + 1),
 					new BlockPos(originPos.getX() - 1, originPos.getY(), originPos.getZ() - 1),
 					new BlockPos(originPos.getX() - 1, originPos.getY(), originPos.getZ()),
@@ -125,19 +115,19 @@ public class ScytheItem extends
 		}
 
 		for (BlockPos pos : gridPositions) {
-			Block block = level.getBlockState(pos).getBlock();
-			if (allowedToSweepMine(block)) {
+			BlockState state = level.getBlockState(pos);
+			if (allowedToSweepMine(state)) {
 				level.destroyBlock(pos, !miner.isCreative(), miner);
 			}
 		}
 	}
 
 
-	private boolean allowedToMine(Block block) {
-		return block instanceof VegetationBlock || block instanceof WebBlock || block instanceof LeavesBlock;
+	private boolean allowedToMine(BlockState state) {
+		return state.is(ModBlockTags.SCYTHES_CUTTABLE);
 	}
-	private boolean allowedToSweepMine(Block block) {
-		return block instanceof VegetationBlock;
+	private boolean allowedToSweepMine(BlockState state) {
+		return state.is(ModBlockTags.SCYTHES_SWEEP_CUTTABLE);
 	}
 
 }
