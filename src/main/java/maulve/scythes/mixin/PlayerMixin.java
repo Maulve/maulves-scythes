@@ -124,7 +124,7 @@ public abstract class PlayerMixin {
 	*///? }
 	private AABB expandSweepBoundingBoxForSweepingArc(AABB originalBox) {
 		Player player = (Player) (Object) this;
-		//? if (fabric && >= 1.21.1) || (neoforge && <= 1.20.4) {
+		//? if >= 1.21.1 {
 		if (ScythesEnchantmentHelper.has(player.level().registryAccess(), ModEnchantments.SWEEPING_ARC, MixinHelper.maulves_scythes$getHeldItemStack(player))) {
 			//? } else {
 		/*if (ScythesEnchantmentHelper.has(ModEnchantments.SWEEPING_ARC, MixinHelper.maulves_scythes$getHeldItemStack(player))) {

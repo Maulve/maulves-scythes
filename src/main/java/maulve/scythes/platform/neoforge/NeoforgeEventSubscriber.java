@@ -50,7 +50,7 @@ public class NeoforgeEventSubscriber {
 		if (killer instanceof LivingEntity livingKiller) {
 			ItemStack weaponStack = livingKiller.getMainHandItem();
 
-			//? if (fabric && >= 1.21.1) || (neoforge && <= 1.20.4) {
+			//? if >= 1.21.1 {
 			/^RegistryAccess registryAccess = livingKiller.level().registryAccess();
 			int enchantmentLevel = ScythesEnchantmentHelper.getLevel(registryAccess, ModEnchantments.LIFE_DRAIN, weaponStack);
 			^///? } else {

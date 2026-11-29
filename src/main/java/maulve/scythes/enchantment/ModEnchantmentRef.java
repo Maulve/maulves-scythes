@@ -7,18 +7,22 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.enchantment.Enchantment;
+//? neoforge && <= 1.20.4
+//import net.neoforged.neoforge.registries.DeferredHolder;
 
 public class ModEnchantmentRef {
 	private final ResourceKey<Enchantment> key;
 
 	//? neoforge && <= 1.20.4 {
-	/*public ModEnchantmentRef(ResourceKey<Enchantment> key) {
+	/*private DeferredHolder<Enchantment, ScytheEnchantment> holder;
+
+	public ModEnchantmentRef(ResourceKey<Enchantment> key, DeferredHolder<Enchantment, ScytheEnchantment> holder) {
 		this.key = key;
+		this.holder = holder;
 	}
 
-	public Holder.Reference<Enchantment> get(RegistryAccess registryAccess) {
-		HolderLookup.RegistryLookup<Enchantment> registry = registryAccess.lookupOrThrow(Registries.ENCHANTMENT);
-		return registry.getOrThrow(key);
+	public Enchantment get() {
+		return holder.get();
 	}
 	*///? } fabric && <= 1.20.4 {
 	/*private final Enchantment instance;
@@ -32,7 +36,7 @@ public class ModEnchantmentRef {
 		return instance;
 	}
 
-	*///? } fabric && >= 1.21.1 {
+	*///? } >= 1.21.1 {
 	public ModEnchantmentRef(ResourceKey<Enchantment> key) {
 		this.key = key;
 	}

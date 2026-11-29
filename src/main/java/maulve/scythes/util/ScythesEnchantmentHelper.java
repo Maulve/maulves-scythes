@@ -94,10 +94,18 @@ public class ScythesEnchantmentHelper {
 	}
 	*///? } neoforge && <= 1.20.4 {
 	/*public static ModEnchantmentRef register(final DeferredRegister<Enchantment> ENCHANTMENTS, Definition definition) {
-		ENCHANTMENTS.register(definition.id(),
-				() -> new ScytheEnchantment(definition));
+		DeferredHolder<Enchantment, ScytheEnchantment> holder = ENCHANTMENTS.register(
+				definition.id(),
+				() -> new ScytheEnchantment(definition)
+		);
 
-		return new ModEnchantmentRef(definition.key());
+		return new ModEnchantmentRef(definition.key(), holder);
+	}
+
+	*///? } neoforge && >= 1.21.1 {
+	/*public static ModEnchantmentRef register(final DeferredRegister<Enchantment> ENCHANTMENTS, Definition definition) {
+		ResourceKey<Enchantment> key = key(definition.id);
+		return new ModEnchantmentRef(key);
 	}
 
 	*///? } fabric && >= 1.21.1 {
@@ -128,12 +136,9 @@ public class ScythesEnchantmentHelper {
 	}
 	//? }
 
-	//? if (fabric && >= 1.21.1) || (neoforge && <= 1.20.4){
+	//? if >= 1.21.1 {
 	public static int getLevel(RegistryAccess registryAccess, ModEnchantmentRef ref, ItemStack stack) {
-		//? fabric
 		return EnchantmentHelper.getItemEnchantmentLevel(ref.get(registryAccess), stack);
-		//? neoforge
-		//return EnchantmentHelper.getItemEnchantmentLevel(ref.get(registryAccess).value(), stack);
 	}
 	//? } else {
 	/*public static int getLevel(ModEnchantmentRef ref, ItemStack stack) {
@@ -141,7 +146,7 @@ public class ScythesEnchantmentHelper {
 	}
 	*///? }
 
-	//? if (fabric && >= 1.21.1) || (neoforge && <= 1.20.4) {
+	//? if >= 1.21.1 {
 	public static boolean has(RegistryAccess registryAccess, ModEnchantmentRef ref, ItemStack stack) {
 		return getLevel(registryAccess, ref, stack) > 0;
 	}

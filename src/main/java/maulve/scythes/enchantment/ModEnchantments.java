@@ -30,7 +30,7 @@ import static maulve.scythes.util.ScythesEnchantmentHelper.key;
 //? }
 
 public class ModEnchantments {
-	//? neoforge && <= 1.20.4 {
+	//? neoforge {
 	/*private static final DeferredRegister<Enchantment> ENCHANTMENTS =
 			DeferredRegister.create(Registries.ENCHANTMENT, MaulvesScythes.MOD_ID);
 	public static final ModEnchantmentRef LIFE_DRAIN = ScythesEnchantmentHelper.register(ENCHANTMENTS, ScythesEnchantmentHelper.LIFE_DRAIN);
